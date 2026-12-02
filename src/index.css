@@ -1,0 +1,7 @@
+/* Titik masuk CSS: diimpor sekali di main.jsx (Tahap 3). */
+@import './styles/theme.css';
+@import './styles/components.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

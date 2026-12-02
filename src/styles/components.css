@@ -1,0 +1,133 @@
+@layer components {
+  /* ---------- Tata letak ---------- */
+  .page { max-width: 72rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+  .navbar { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .navbar-inner { max-width: 72rem; margin: 0 auto; padding: 0.625rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow-sm); }
+  .card-interactive { transition: border-color .15s, background-color .15s; }
+  .card-interactive:hover { border-color: var(--primary); background: #FAFCFE; }
+  .eyebrow { font-size: .8125rem; font-weight: 600; color: var(--ink-faint); }
+  .prose-id { max-width: 68ch; color: var(--ink-soft); }
+
+  /* Workspace: split-screen (desktop), bertumpuk (mobile) */
+  .workspace-split { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+  .workspace-table-pane { min-width: 0; }
+  .workspace-reasoning-pane { min-width: 0; display: grid; gap: 1rem; align-content: start; }
+  @media (min-width: 1024px) {
+    .workspace-split { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: start; }
+    .workspace-table-pane { position: sticky; top: 4.5rem; }
+  }
+
+  /* ---------- Tombol ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    min-height: 2.5rem; padding: .5rem 1rem; border-radius: var(--radius);
+    border: 1px solid transparent; font: inherit; font-size: .9375rem; font-weight: 600;
+    cursor: pointer; transition: background-color .15s, border-color .15s, color .15s;
+  }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn-sm { min-height: 2rem; padding: .25rem .75rem; font-size: .875rem; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:not(:disabled):hover { background: var(--primary-hover); }
+  .btn-secondary { background: var(--surface); color: var(--primary); border-color: var(--line-strong); }
+  .btn-secondary:not(:disabled):hover { border-color: var(--primary); background: var(--primary-soft); }
+  .btn-ghost { background: transparent; color: var(--ink-soft); }
+  .btn-ghost:not(:disabled):hover { background: var(--surface-muted); color: var(--ink); }
+  /* Kaca tipis: dipakai hanya pada tombol aksi di halaman pengerjaan, aktif saat hover */
+  .btn-glass:not(:disabled):hover { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  .btn-primary.btn-glass:not(:disabled):hover { background: rgba(30, 78, 121, .9); }
+  .btn-secondary.btn-glass:not(:disabled):hover { background: rgba(230, 238, 245, .8); }
+  .icon-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 2.5rem; min-height: 2.5rem; border-radius: var(--radius-sm);
+    border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-soft);
+    font: inherit; cursor: pointer; transition: background-color .15s, border-color .15s;
+  }
+  .icon-btn:not(:disabled):hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-hover); }
+  .icon-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+  /* ---------- Lencana ---------- */
+  .badge { display: inline-flex; align-items: center; gap: .375rem; padding: .125rem .625rem; border-radius: var(--radius-sm); font-size: .8125rem; font-weight: 600; border: 1px solid var(--line-strong); background: var(--surface-muted); color: var(--ink-soft); }
+  .badge-belum_mulai { background: var(--surface-muted); color: var(--ink-soft); border-color: var(--line-strong); }
+  .badge-sedang_dikerjakan { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-line); }
+  .badge-selesai { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-line); }
+
+  /* ---------- Penanda tahap ---------- */
+  .stepper { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .stepper li { display: inline-flex; align-items: center; gap: .5rem; padding: .25rem .75rem; border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: .875rem; color: var(--ink-faint); background: var(--surface); }
+  .stepper li[aria-current='step'] { color: var(--primary-hover); border-color: var(--primary); background: var(--primary-soft); font-weight: 600; }
+  .stepper li[data-done='true'] { color: var(--ok-ink); border-color: var(--ok-line); background: var(--ok-bg); }
+
+  /* ---------- Tabel bergaya lembar kerja ---------- */
+  .sheet-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); }
+  .sheet-table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: .9375rem; font-variant-numeric: tabular-nums; }
+  .sheet-corner, .sheet-colhead, .sheet-rowhead { background: var(--surface-muted); color: var(--ink-soft); font-weight: 600; text-align: center; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); user-select: none; }
+  .sheet-colhead { position: relative; cursor: pointer; padding: .375rem .75rem; min-width: 6.5rem; transition: background-color .12s, color .12s; }
+  .sheet-colhead:hover, .sheet-colhead[data-hover='true'] { background: var(--primary-soft); color: var(--primary-hover); }
+  .sheet-colhead[data-selected='true'] { background: var(--primary); color: #fff; }
+  .sheet-rowhead { width: 2.5rem; position: sticky; left: 0; z-index: 1; padding: .375rem 0; }
+  .sheet-cell { padding: .5rem .75rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); cursor: cell; transition: background-color .12s, box-shadow .12s; white-space: nowrap; }
+  .sheet-cell.is-num { text-align: right; }
+  .sheet-cell.is-head { font-weight: 600; background: #FBFCFD; }
+  .sheet-cell.is-pending { color: var(--ink-faint); font-style: italic; cursor: default; }
+  .sheet-cell[data-hover='true'] { background: #F1F6FA; }
+  .sheet-cell[data-selected='true'] { background: var(--primary-soft); box-shadow: inset 0 0 0 1px var(--primary); }
+  .sheet-cell[data-result='ok'] { background: var(--ok-bg); box-shadow: inset 0 0 0 1px var(--ok); }
+  .sheet-cell[data-result='review'] { background: var(--err-bg); box-shadow: inset 0 0 0 1px var(--err); }
+  .col-tooltip { position: absolute; top: calc(100% + 4px); left: 50%; transform: translateX(-50%); z-index: 20; padding: .25rem .625rem; border-radius: var(--radius-sm); background: rgba(30, 41, 59, .84); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); color: #fff; font-size: .75rem; font-weight: 500; white-space: nowrap; pointer-events: none; }
+
+  /* ---------- Bilah status melayang (kaca tipis) ---------- */
+  .status-bar { position: sticky; bottom: .75rem; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding: .625rem .875rem; border: 1px solid var(--glass-line); border-radius: var(--radius); background: var(--glass-bg); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); box-shadow: var(--shadow-sm); }
+
+  /* ---------- Panel umpan balik (warna + ikon + label) ---------- */
+  .feedback { display: flex; gap: .75rem; padding: .875rem 1rem; border: 1px solid var(--line); border-left-width: 4px; border-radius: var(--radius); background: var(--surface); }
+  .feedback-icon { flex: none; font-size: 1.125rem; line-height: 1.5; }
+  .feedback-title { font-weight: 700; margin-bottom: .125rem; }
+  .feedback-body { margin: 0; }
+  .feedback-ok { background: var(--ok-bg); border-color: var(--ok-line); border-left-color: var(--ok); color: var(--ok-ink); }
+  .feedback-review { background: var(--warn-bg); border-color: var(--warn-line); border-left-color: var(--warn); color: var(--warn-ink); }
+  .feedback-error { background: var(--err-bg); border-color: var(--err-line); border-left-color: var(--err); color: var(--err-ink); }
+  .feedback-hint { background: var(--primary-soft); border-color: var(--line-strong); border-left-color: var(--primary); color: var(--primary-hover); }
+  .hint-level { display: inline-flex; gap: .25rem; }
+  .hint-level span { width: .5rem; height: .5rem; border-radius: 9999px; background: var(--line-strong); }
+  .hint-level span[data-on='true'] { background: var(--primary); }
+
+  /* ---------- Kartu langkah logika ---------- */
+  .logic-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+  .logic-card { display: flex; align-items: center; gap: .75rem; padding: .625rem .75rem; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); cursor: grab; touch-action: manipulation; transition: border-color .12s, background-color .12s; }
+  .logic-card:hover { border-color: var(--primary); background: #FAFCFE; }
+  .logic-card[data-active='true'] { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-ring); }
+  .logic-card[data-dragging='true'] { opacity: .55; cursor: grabbing; }
+  .logic-card[data-over='true'] { border-style: dashed; border-color: var(--primary); background: var(--primary-soft); }
+  .logic-card[data-state='ok'] { background: var(--ok-bg); border-color: var(--ok); }
+  .logic-card[data-state='review'] { background: var(--warn-bg); border-color: var(--warn); }
+  .logic-num { flex: none; width: 1.75rem; height: 1.75rem; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-sm); background: var(--surface-muted); color: var(--ink-soft); font-weight: 700; font-size: .875rem; }
+  .logic-text { flex: 1; min-width: 0; }
+  .logic-actions { display: flex; gap: .25rem; }
+
+  /* ---------- Pilihan fungsi & alasan ---------- */
+  .choice-grid { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); }
+  .choice { display: flex; align-items: flex-start; gap: .625rem; padding: .625rem .875rem; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); cursor: pointer; transition: border-color .12s, background-color .12s; }
+  .choice:hover { border-color: var(--primary); background: #FAFCFE; }
+  .choice[data-selected='true'] { border-color: var(--primary); background: var(--primary-soft); box-shadow: inset 0 0 0 1px var(--primary); }
+  .choice[data-state='ok'] { border-color: var(--ok); background: var(--ok-bg); }
+  .choice[data-state='review'] { border-color: var(--err); background: var(--err-bg); }
+  .choice input { margin-top: .3rem; accent-color: var(--primary); }
+
+  /* ---------- Formulir & rumus ---------- */
+  .field { width: 100%; padding: .5rem .75rem; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); color: var(--ink); font: inherit; }
+  .field:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-ring); }
+  .field-label { display: block; margin-bottom: .25rem; font-weight: 600; color: var(--ink); }
+  .field-help { margin-top: .25rem; font-size: .875rem; color: var(--ink-faint); }
+  textarea.field { min-height: 8rem; resize: vertical; }
+  .formula { display: inline-block; padding: .25rem .625rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface-muted); color: var(--primary-hover); font-family: var(--font-mono); font-size: .9375rem; overflow-wrap: anywhere; }
+
+  /* ---------- Dialog konfirmasi ---------- */
+  .dialog-backdrop { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(30, 41, 59, .4); }
+  .dialog { width: 100%; max-width: 26rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: 0 4px 12px rgba(30, 41, 59, .12); }
+
+  /* ---------- Tambahan Tahap 2 ---------- */
+  .sheet-colbtn { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: inherit; cursor: pointer; }
+  .sheet-cell:focus-visible { outline-offset: -2px; }
+  .logic-card:focus-within { border-color: var(--primary); }
+}
