@@ -41,7 +41,7 @@ export default function Navbar() {
     <header className="navbar">
       <nav className="navbar-inner" aria-label="Navigasi utama">
         <Link to={profile ? '/dashboard' : '/'} className="font-display text-lg font-semibold text-primary-hover no-underline">
-          Pemanasan Excel
+          Latihan Excel
         </Link>
         {profile && (
           <div className="flex flex-wrap items-center justify-end gap-2">

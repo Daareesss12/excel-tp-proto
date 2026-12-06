@@ -26,7 +26,7 @@ export default function HomePage() {
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <section>
           <p className="eyebrow">Koding dan Kecerdasan Artifisial · Kelas IX · Fase D</p>
-          <h1 className="mt-2 text-3xl sm:text-4xl">Pemanasan Penalaran Data Sebelum Praktikum Excel</h1>
+          <h1 className="mt-2 text-3xl sm:text-4xl">Penalaran Data Sebelum Praktikum Excel</h1>
           <p className="prose-id mt-4">
             Sebelum mengetik rumus, latih dulu cara berpikirnya. Kamu akan mengerjakan lima studi kasus kecil. Fokusnya bukan menghafal rumus,
             melainkan menentukan data apa yang dibutuhkan, menyusun langkah, lalu memilih fungsi beserta alasannya.
